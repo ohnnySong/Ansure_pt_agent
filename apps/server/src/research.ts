@@ -11,6 +11,7 @@ import { retrieveEvidence, type RetrievedEvidence } from './retrieval.js';
 import { assertWritingPreservesStructure } from './writing.js';
 import { nanoBanana, type DiagramResult } from './media.js';
 import { getOpenRouterKey, getWorkbenchSettings } from './secrets.js';
+import { configureResearchNetwork } from './network.js';
 
 function parseJson<T>(raw: string): T {
   const match = raw.match(/```(?:json)?\s*([\s\S]*?)```/);
@@ -91,6 +92,7 @@ export function parseContent(raw: string): ReportContent {
 let activeResearchModel = '等待首次研究任务';
 
 async function researchModel() {
+  configureResearchNetwork();
   const openRouterKey = getOpenRouterKey();
   if (openRouterKey) process.env.OPENROUTER_API_KEY = openRouterKey;
   const modelRuntime = await ModelRuntime.create();

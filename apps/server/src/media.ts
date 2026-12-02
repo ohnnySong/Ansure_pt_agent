@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { agentRoot } from './db.js';
 import { getOpenRouterKey, getWorkbenchSettings } from './secrets.js';
+import { configureResearchNetwork } from './network.js';
 
 export interface DiagramRequest { agentId: 'ct' | 'depression-drug'; prompt: string; evidenceIds: string[] }
 export interface DiagramResult { assetPath: string; assetUrl: string; provider: string; model: string; mimeType: string; byteLength: number; createdAt: string }
@@ -18,6 +19,7 @@ export class NanoBananaAdapter implements DiagramProvider {
   async generate(request: DiagramRequest): Promise<DiagramResult> {
     const apiKey = this.getApiKey(), model = this.modelId;
     if (!apiKey || !model) throw new Error('Nano Banana 未配置 OpenRouter API Key 或模型');
+    configureResearchNetwork();
     const response = await this.fetchImpl('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       signal: AbortSignal.timeout(120000),
