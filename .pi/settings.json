@@ -1,0 +1,6 @@
+{
+  "packages": [
+    "npm:pi-smart-web-search",
+    "npm:pi-smart-fetch"
+  ]
+}

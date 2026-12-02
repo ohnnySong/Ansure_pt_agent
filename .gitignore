@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env.local
+.env.*.local
+Ansure_pt_agent.zip
+data/
+.env
+*.log
+.taste-skill/
+.claude/
+.hallmark/
+.agents/skills/design-taste-frontend/
+.agents/skills/grill-me/
+.agents/skills/grilling/
+test-results/
+.DS_Store

@@ -1,0 +1,32 @@
+{
+  "name": "policy-tech-research-agents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "packages/agents/*"
+  ],
+  "scripts": {
+    "dev": "npm run build -w @research/shared && concurrently -n server,web -c blue,green \"npm run dev -w @research/server\" \"npm run dev -w @research/web\"",
+    "build": "npm run build -w @research/shared && npm run build -w @research/server && npm run build -w @research/web",
+    "start": "npm run start -w @research/server",
+    "seed": "npm run build -w @research/shared && npm run seed -w @research/server",
+    "test": "npm run test -w @research/server && npm run test -w @research/web",
+    "test:browser": "node scripts/browser-check.mjs",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright-core": "^1.65.1"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "overrides": {
+    "readdir-glob": {
+      "minimatch": "11.0.1"
+    }
+  }
+}
