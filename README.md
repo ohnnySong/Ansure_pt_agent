@@ -26,7 +26,7 @@ npm run build
 npm start                            # http://127.0.0.1:8787
 ```
 
-系统优先使用前端“API 与模型”中录入的 OpenRouter 计费密钥，默认研究模型为 `openai/gpt-5.4-mini`，可在界面中更换。未录入密钥时才回退到 Pi 已配置的可用模型。模型请求失败会返回明确错误，不生成虚假的计划或报告。不要将 API 绑定到公网，本版本是单用户本地工作台。
+系统优先使用本机 Pi 已授权的 Kimi Coding Plan `kimi-coding/k3.1-pro` 生成研究计划和报告；这里使用的是本机订阅授权，不是离线模型。该授权不可用时才使用前端“API 与模型”中录入的 OpenRouter 计费密钥，默认备用研究模型为 `openai/gpt-5.4-mini`，可在界面中更换。也支持 `RESEARCH_MODEL=provider/model` 显式覆盖。模型请求失败会返回明确错误，不生成虚假的计划或报告。不要将 API 绑定到公网，本版本是单用户本地工作台。
 
 ## API Key 与计费
 

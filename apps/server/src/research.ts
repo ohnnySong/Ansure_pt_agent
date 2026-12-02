@@ -96,15 +96,21 @@ async function researchModel() {
   const openRouterKey = getOpenRouterKey();
   if (openRouterKey) process.env.OPENROUTER_API_KEY = openRouterKey;
   const modelRuntime = await ModelRuntime.create();
+  const available = await modelRuntime.getAvailable();
   const requested = process.env.RESEARCH_MODEL?.trim();
   if (requested) {
     const separator = requested.indexOf('/');
     if (separator < 1 || separator === requested.length - 1) throw new Error('RESEARCH_MODEL 必须使用 provider/model 格式');
     const provider = requested.slice(0, separator), id = requested.slice(separator + 1);
-    const model = (await modelRuntime.getAvailable()).find(item => item.provider === provider && item.id === id);
+    const model = available.find(item => item.provider === provider && item.id === id);
     if (!model) throw new Error(`模型 ${requested} 不存在或没有可用授权`);
     activeResearchModel = requested;
     return { modelRuntime, model };
+  }
+  const local = available.find(item => item.provider === 'kimi-coding' && item.id === 'k3.1-pro');
+  if (local) {
+    activeResearchModel = 'kimi-coding/k3.1-pro';
+    return { modelRuntime, model: local };
   }
   if (openRouterKey) {
     const id = getWorkbenchSettings().researchModel;
@@ -113,8 +119,8 @@ async function researchModel() {
     activeResearchModel = `openrouter/${id}`;
     return { modelRuntime, model };
   }
-  const model = (await modelRuntime.getAvailable()).find(item => item.provider === 'kimi-coding' && item.id === 'k3');
-  if (model) activeResearchModel = 'kimi-coding/k3';
+  const model = available.find(item => item.provider === 'kimi-coding');
+  if (model) activeResearchModel = `${model.provider}/${model.id}`;
   return { modelRuntime, model };
 }
 

@@ -35,7 +35,7 @@ flowchart LR
 
 ## 技术选型
 
-- Node.js 22、TypeScript、Pi Coding Agent SDK 1.7.0；优先使用前端录入的 OpenRouter 计费密钥与可配置模型，支持 `RESEARCH_MODEL=provider/model` 覆盖
+- Node.js 22、TypeScript、Pi Coding Agent SDK 1.7.0；优先使用本机 Kimi Coding Plan `kimi-coding/k3.1-pro`，本机授权不可用时使用前端录入的 OpenRouter 计费密钥与备用模型，支持 `RESEARCH_MODEL=provider/model` 覆盖
 - Express 5、SSE、SQLite（Node 内置驱动）、FTS5
 - React 19、Vite、Three.js、SVG/CSS
 - Cheerio、PDF.js、Archiver、系统 Chrome/Chromium

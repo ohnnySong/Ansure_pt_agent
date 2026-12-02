@@ -16,7 +16,7 @@
 ## 模型与端到端复测
 
 - 默认 Pi 模型 `gpt-6.2-sol` 的直连请求出现 `ETIMEDOUT`；经系统代理后返回 OpenAI `unsupported_country_region_territory`。因此没有继续依赖该出口。
-- 项目现在优先使用本机已授权的 `kimi-coding/k3`，并支持 `RESEARCH_MODEL=provider/model` 覆盖。该模型已多次返回合法 JSON 和动态阶段计划。
+- 项目现在优先使用本机已授权的 `kimi-coding/k3.1-pro`，OpenRouter 仅作为本机授权不可用时的备用，并支持 `RESEARCH_MODEL=provider/model` 覆盖。2026-12-02 真实 CT 计划请求返回 HTTP 201，健康状态确认使用该模型，关闭配图时不再触发 OpenRouter 区域 403。
 - 用户原始问题“调研2026年的代表性减肥药”最终生成 6 阶段计划；经机构缩写与流程泛词过滤后 RAG 为 0 条，任务以“本地资料不足”结束，不再误用抑郁症资料。
 - `npm run test:browser` 在最新服务上完整通过，覆盖真实计划生成、桌面/平板/手机布局、双工作区、字符流与弹窗。脚本已处理同名报告和“地区对比”新名称。
 
