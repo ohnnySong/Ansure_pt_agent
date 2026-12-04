@@ -23,6 +23,6 @@ export function assertWritingPreservesStructure(before: ReportContent, after: Re
   if (beforeBlocks.length !== afterBlocks.length) throw new Error('文本处理改变了内容块或列表项数量');
   beforeBlocks.forEach((block, index) => {
     if (JSON.stringify(block.evidenceIds) !== JSON.stringify(afterBlocks[index].evidenceIds)) throw new Error(`文本处理改变了第 ${index + 1} 个内容块的引用`);
-    for (const id of afterBlocks[index].evidenceIds) if (allowedIds && !allowedIds.has(id)) throw new Error(`文本处理返回了未入选资料 ${id}`);
+    for (const id of afterBlocks[index].evidenceIds) if (allowedIds && !allowedIds.has(id)) throw new Error(`文本处理返回了当前范围之外的资料 ${id}`);
   });
 }

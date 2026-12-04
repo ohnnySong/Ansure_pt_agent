@@ -7,7 +7,7 @@ export function CobaltField({ sources, tasks }: { sources: Source[]; tasks: Rese
   const fieldRef = useRef<HTMLDivElement>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const indexed = sources.filter(source => Boolean(source.excerpt)).length;
+  const readable = sources.filter(source => Boolean(source.excerpt)).length;
   const running = tasks.filter(task => task.status === 'running').length;
 
   useEffect(() => {
@@ -38,7 +38,7 @@ export function CobaltField({ sources, tasks }: { sources: Source[]; tasks: Rese
       context.font = '10px ' + styles.getPropertyValue('--font-outlier');
       context.textBaseline = 'middle';
       const phase = time / 2400;
-      const seed = sources.length * 0.37 + indexed * 0.61 + running * 1.7;
+      const seed = sources.length * 0.37 + readable * 0.61 + running * 1.7;
       for (let y = 8, row = 0; y < height; y += 16, row++) {
         for (let x = 4, column = 0; x < width; x += 8, column++) {
           const noise = Math.abs(Math.sin(column * 0.73 + row * 1.91 + seed + phase));
@@ -55,10 +55,10 @@ export function CobaltField({ sources, tasks }: { sources: Source[]; tasks: Rese
     };
     frame = requestAnimationFrame(draw);
     return () => { cancelAnimationFrame(frame); observer.disconnect(); visibility.disconnect(); };
-  }, [sources.length, indexed, running, paused]);
+  }, [sources.length, readable, running, paused]);
 
   return <div className="cobalt-field" ref={fieldRef}>
-    <div className="field-stats"><span><b>{sources.length}</b>份输入</span><span><b>{indexed}</b>份已索引</span><span><b>{running}</b>个执行中</span><button type="button" className="field-toggle" onClick={() => setPaused(value => !value)} aria-label={paused ? '播放字符流' : '暂停字符流'}>{paused ? <Play size={14} /> : <Pause size={14} />}</button></div>
-    <canvas ref={canvasRef} role="img" aria-label={`字符流表示当前 ${sources.length} 份输入、${indexed} 份已索引资料和 ${running} 个执行中任务`} onPointerMove={event => { const rect = event.currentTarget.getBoundingClientRect(); pointer.current = { x: event.clientX - rect.left, y: event.clientY - rect.top }; }} onPointerLeave={() => { pointer.current = null; }} />
+    <div className="field-stats"><span><b>{sources.length}</b>份输入</span><span><b>{readable}</b>份可检索</span><span><b>{running}</b>个执行中</span><button type="button" className="field-toggle" onClick={() => setPaused(value => !value)} aria-label={paused ? '播放字符流' : '暂停字符流'}>{paused ? <Play size={14} /> : <Pause size={14} />}</button></div>
+    <canvas ref={canvasRef} role="img" aria-label={`字符流表示当前 ${sources.length} 份输入、${readable} 份可检索资料和 ${running} 个执行中任务`} onPointerMove={event => { const rect = event.currentTarget.getBoundingClientRect(); pointer.current = { x: event.clientX - rect.left, y: event.clientY - rect.top }; }} onPointerLeave={() => { pointer.current = null; }} />
   </div>;
 }

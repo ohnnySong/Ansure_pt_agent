@@ -21,7 +21,7 @@ export interface Metric {
 export interface ReportBlock { text: string; evidenceIds: string[]; kind?: 'fact' | 'interpretation' | 'gap'; }
 export interface ReportSection {
   id: string; title: string; blocks: ReportBlock[]; metricIds?: string[];
-  media?: 'ct-scene' | 'ct-principle' | 'nano-placeholder' | 'generated-image';
+  media?: 'ct-scene' | 'ct-principle' | 'generated-image';
   assetUrl?: string; alt?: string;
 }
 export interface ReportDocumentBlock {
@@ -63,15 +63,11 @@ export interface Report {
 }
 export interface ResearchPlan {
   objective: string; markets: Market[]; steps: string[];
-  sourceIds: string[]; output: string;
+  output: string;
   format?: string;
   outline?: string[];
-  searchQueries?: string[]; webSearch?: boolean; generateImage?: boolean;
-  evidenceIds?: string[];
-  retrieval?: {
-    method: string; candidateCount: number; selectedCount: number;
-    items: Array<{ evidenceId: string; sourceId: string; score: number; matchedTerms: string[] }>;
-  };
+  searchQueries?: string[]; webSearch?: boolean; qualityCheck?: boolean;
+  targetLength?: string;
 }
 export interface ResearchTask {
   id: string; agentId: AgentId; question: string; markets: Market[];

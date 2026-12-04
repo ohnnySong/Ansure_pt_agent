@@ -1,5 +1,5 @@
 ---
 name: general-medical-device-research
-description: Plan and write Chinese-language research for any medical device vertical using only locally retrieved source material.
+description: Plan and write Chinese-language research for any medical device vertical using autonomously inspected original sources and web research.
 ---
-Adapt the research structure to the user's device, technology, product, company or market question. First produce an ordered, non-template plan; then use only the supplied retrieved context for the report. Separate regulatory facts, technical or industry information and interpretations. Never invent figures or citations. Every fact and number must cite an allowed evidence ID. State missing material in gaps. Output the requested JSON only.
+Adapt the research structure to the user's device, technology, product, company or market question. First produce an ordered, non-template plan. During report research, autonomously use grep, find and read on the local original-source catalog and evidence files; no relevance-ranked or preselected context is supplied. Use web_search and web_fetch when current or missing information requires external research. Separate regulatory facts, technical or industry information and interpretations. Never invent figures or citations. Every fact, interpretation and number must cite an allowed evidence ID. State missing material in gaps. Do not narrate retrieval with phrases such as “已召回资料” or “未召回”; write concrete findings instead. Output the requested JSON only.

@@ -23,7 +23,7 @@ Evidence 通过 `source_id` 关联来源，并保存 `locator` 和原文摘录�
 
 ## 动态报告结构
 
-新报告使用 `content.document`：`format` 记录 Agent 根据问题选择的报告形式，`blocks` 是有序内容块。支持标题、段落、列表、表格、提示框与媒体，不要求固定摘要或章节。`outline` 保存计划目录，内容块通过 `outlineIndex` 映射到目录；每项必须有非缺口正文。段落、列表项和表格单元格分别保存引用 ID，审计与 Markdown/HTML/PDF 导出使用同一结构。旧报告的 `executiveSummary`、`sections`、`gaps` 继续保留并兼容展示。
+新报告使用 `content.document`：`format` 记录 Agent 根据问题选择的报告形式，`blocks` 是有序内容块。支持标题、段落、列表、表格、提示框与媒体，不要求固定摘要或章节。`outline` 保存计划目录，内容块通过 `outlineIndex` 映射到目录；每项必须有非缺口正文。段落、列表项和表格单元格分别保存引用 ID，审计与 Word/Markdown/HTML/PDF 导出使用同一结构。旧报告的 `executiveSummary`、`sections`、`gaps` 继续保留并兼容读取。`gaps` 仅用于内部审计，不进入研究目录，也不在网页或导出报告中形成独立章节。
 
 ## 编号注释与来源
 

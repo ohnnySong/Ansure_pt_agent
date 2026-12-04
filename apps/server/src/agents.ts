@@ -1,18 +1,19 @@
 import type { AgentId, Market } from '@research/shared';
 import { resolve } from 'node:path';
 import { PROJECT_ROOT } from './db.js';
+import { DEFAULT_AGENT_PROMPTS } from './prompts.js';
 
 export interface SeedSource {id:string;market:Market;institution:string;title:string;url:string;sourceType:string;publishedAt?:string;excerpt:string;locator:string;checks:string[];}
 export function agentDomainError(agentId:AgentId,question:string):string|undefined{
  const device=/器械|医疗设备|手术机器人|内窥镜|监护仪|血糖监测|植入|体外诊断|设备|仪器|探测器|影像|\bCT\b|\bIVD\b/i.test(question);
  const drug=/药物|药品|减肥药|抑郁症|适应症|临床管线|片剂|胶囊|注射液|制药|药企|GLP-1|司美格鲁肽|替尔泊肽/i.test(question);
- if(agentId==='ct'&&drug&&!device)return'该问题属于药物领域，请切换到“药物领域”工作区，避免召回器械资料。';
- if(agentId==='depression-drug'&&device&&!drug)return'该问题属于医疗器械领域，请切换到“医疗器械”工作区，避免召回药物资料。';
+ if(agentId==='ct'&&drug&&!device)return'该问题属于药物领域，请切换到“药物领域”工作区，避免误用器械资料。';
+ if(agentId==='depression-drug'&&device&&!drug)return'该问题属于医疗器械领域，请切换到“医疗器械”工作区，避免误用药物资料。';
 }
 export const AGENT_CONFIG:Record<AgentId,{name:string;workspace:string;skillPath:string;prompt:string;allowedHosts:string[];sources:SeedSource[]}>={
  ct:{
   name:'General Medical Device Research Agent',workspace:resolve(PROJECT_ROOT,'data/ct'),skillPath:resolve(PROJECT_ROOT,'packages/agents/ct/SKILL.md'),
-  prompt:'你是通用医疗器械行业调研 Agent，可研究用户指定的任意器械垂类、技术路线、产品与市场，不限于 CT。根据用户问题自主形成有先后关系的阶段性计划，再使用按中国、美国、欧洲筛选的本地召回资料。只根据已保存资料陈述事实，不凭记忆补充产品、政策或数字。监管事实、行业与技术信息、解释性归纳分开。无法验证的内容列入 gaps。不输出诊断、设备控制或投资建议。',
+  prompt:DEFAULT_AGENT_PROMPTS.ct,
   allowedHosts:['nmpa.gov.cn','www.nmpa.gov.cn','gov.cn','www.gov.cn','fda.gov','www.fda.gov','api.fda.gov','accessdata.fda.gov','www.accessdata.fda.gov','eur-lex.europa.eu','health.ec.europa.eu','ec.europa.eu','eutils.ncbi.nlm.nih.gov'],
   sources:[
    {id:'ct-cn-mdr',market:'CN',institution:'中华人民共和国国务院',title:'医疗器械监督管理条例（国务院令第739号）',url:'https://www.gov.cn/gongbao/content/2021/content_5595920.htm',sourceType:'regulation',publishedAt:'2021-02-09',locator:'第十三条',checks:['第十三条','第二类、第三类医疗器械实行产品注册管理'],excerpt:'第十三条 第一类医疗器械实行产品备案管理，第二类、第三类医疗器械实行产品注册管理。'},
@@ -24,7 +25,7 @@ export const AGENT_CONFIG:Record<AgentId,{name:string;workspace:string;skillPath
  },
  'depression-drug':{
   name:'General Drug Research Agent',workspace:resolve(PROJECT_ROOT,'data/depression-drug'),skillPath:resolve(PROJECT_ROOT,'packages/agents/depression-drug/SKILL.md'),
-  prompt:'你是通用药物领域调研 Agent，可研究用户指定的任意药物、适应症、机制、企业或治疗领域，不限于抑郁症。根据用户问题自主形成有先后关系的阶段性计划，再使用按中国、美国、欧洲筛选的本地召回资料。临床、监管与行业事实只能依据保存资料。区分获批、试验登记和解释性归纳，不推断未披露结果，不生成处方或收益预测。无法验证的内容列入 gaps。',
+  prompt:DEFAULT_AGENT_PROMPTS['depression-drug'],
   allowedHosts:['nmpa.gov.cn','www.nmpa.gov.cn','datasearch.nmpa.gov.cn','gov.cn','www.gov.cn','chinadrugtrials.org.cn','www.chinadrugtrials.org.cn','fda.gov','www.fda.gov','accessdata.fda.gov','www.accessdata.fda.gov','clinicaltrials.gov','ema.europa.eu','www.ema.europa.eu','ema.europa.eu','health.ec.europa.eu','clinicaltrialsregister.eu'],
   sources:[
    {id:'drug-cn-nmpa',market:'CN',institution:'国家药品监督管理局',title:'中华人民共和国药品管理法',url:'https://www.nmpa.gov.cn/xxgk/fgwj/flxzhfg/20190827083801685.html?research=1',sourceType:'regulation',publishedAt:'2019-08-26',locator:'第六条；第三十条',checks:['第六条','药品上市许可持有人','第三十条'],excerpt:'第六条 国家对药品管理实行药品上市许可持有人制度。药品上市许可持有人依法对药品研制、生产、经营、使用全过程中药品的安全性、有效性和质量可控性负责。第三十条 药品上市许可持有人是指取得药品注册证书的企业或者药品研制机构等。'},

@@ -8,13 +8,14 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/index.js",
     "seed": "tsx src/seed-cli.ts",
-    "test": "tsx --test test/*.test.ts"
+    "test": "tsx --test --test-concurrency=1 test/*.test.ts"
   },
   "dependencies": {
     "@earendil-works/pi-coding-agent": "1.7.0",
     "@research/shared": "0.1.0",
     "archiver": "^8.0.0",
     "cheerio": "^1.1.2",
+    "docx": "^9.16.2",
     "express": "^5.1.0",
     "multer": "^2.0.2",
     "pdfjs-dist": "^5.4.296"

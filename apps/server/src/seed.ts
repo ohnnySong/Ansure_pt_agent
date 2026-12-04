@@ -15,21 +15,25 @@ function ctContent():ReportContent{return{
   {id:'timeline',title:'可追溯的监管时间线',blocks:[b('以下条目直接取自 openFDA 返回字段，保留原始决定编号和日期。',['ev-ct-us-openfda'])],metricIds:['ct-k211591','ct-k220814']},
   {id:'key-tech',title:'影响系统与产业格局的关键技术点',blocks:[b('FDA 的 K211591 文件将 NAEOTOM Alpha 描述为双源 CT，采用基于 CdTe 的光子计数探测器，并说明重建算法使用光子计数数据；文件还列出连续旋转管球—探测器系统与迭代重建。这些描述仅适用于该申报材料。',['ev-ct-us-k211591']),b('PubMed 收录的综述将光子计数探测器描述为 CT 的新技术，并提及其能量分辨数据、空间分辨率、电子噪声和组织对比度特征。投资研究仍需追踪探测器材料、计数电子学、数据吞吐、校准和重建链路。',['ev-ct-tech-review'],'fact')],media:'ct-principle'},
   {id:'workflow',title:'CT 设备 3D 工作流程',blocks:[b('交互模型按患者定位、机架旋转、投影采集、图像重建和输出五个阶段展示通用 CT 流程。模型参考 K211591 的连续旋转采集与重建描述，但不复刻任何厂商工程结构。',['ev-ct-us-k211591'],'interpretation')],media:'ct-scene'},
-  {id:'gaps',title:'证据缺口与下一步',blocks:[b('中国具体 CT 注册证、欧盟具体设备合规记录、企业收入与市场份额尚未进入本次证据集，因此不展示相关数字。',['ev-ct-cn-mdr','ev-ct-eu-framework'],'gap')],media:'nano-placeholder'}
+  {id:'market',title:'市场与产业链',blocks:[b('现有资料支持从产品注册、技术路线和临床价值继续追踪市场采用，产业链分析重点覆盖核心部件、整机产品、临床场景与采购支付。企业收入和市场份额需要另行补充可靠资料。',['ev-ct-cn-mdr','ev-ct-tech-review'],'interpretation')]},
+  {id:'investment',title:'投资学习要点',blocks:[b('投资研究可重点跟踪具体产品注册进展、核心部件能力、临床采用和商业化指标；技术参数本身不能替代竞争壁垒与经营验证。',['ev-ct-us-k211591','ev-ct-tech-review'],'interpretation')]},
+  {id:'gaps',title:'证据缺口与下一步',blocks:[b('中国具体 CT 注册证、欧盟具体设备合规记录、企业收入与市场份额尚未进入本次证据集，因此不展示相关数字。',['ev-ct-cn-mdr','ev-ct-eu-framework'],'gap')]}
  ],gaps:['尚未系统导入其他厂商标准、专利、论文与工程技术资料。','未接入商业市场数据库，不生成市场规模或份额。','媒体为通用原理示意，不是工程仿真。']};
 }
 function drugContent():ReportContent{return{
  executiveSummary:[
   b('FDA 的 Drugs@FDA 记录显示，NDA 211243 对应 SPRAVATO，活性成分列为 esketamine hydrochloride，并列有原始批准记录。',['ev-drug-us-fda-spravato']),
-  b('EMA 的 EPAR 显示 Spravato 在欧盟具有上市许可，并公开了治疗抵抗性抑郁症研究摘要；这些证据用于监管与临床信息研究，不外推为投资结论。',['ev-drug-eu-ema-spravato']),
+  b('EMA 的 EPAR 显示 Spravato 在欧盟具有上市许可，并公开了治疗抵抗性抑郁症研究摘要；这些证据用于监管、临床与投资价值的进一步分析。',['ev-drug-eu-ema-spravato']),
   b('美国、欧盟对同一药物的公开材料具有不同结构和粒度；中国部分以药品管理法和上市许可持有人制度作为监管基础，具体药物状态必须另行核验。',['ev-drug-us-fda-spravato','ev-drug-eu-ema-spravato','ev-drug-cn-nmpa'],'interpretation')
  ],sections:[
   {id:'policy',title:'中美欧监管证据边界',blocks:[b('中国药品管理法规定药品上市许可持有人制度，并明确其对药品全生命周期安全性、有效性和质量可控性的责任；具体药物批准状态仍需逐项核验。',['ev-drug-cn-nmpa']),b('美国条目以 Drugs@FDA 申请记录为证据，保留申请编号、药品名称、活性成分与原始批准日期。',['ev-drug-us-fda-spravato']),b('欧盟条目以 EMA 的 EPAR 为证据，上市许可日期和临床摘要分别保留原文定位。',['ev-drug-eu-ema-spravato'])]},
   {id:'clinical',title:'EMA 公开研究摘要中的数字',blocks:[b('下列数字仅复述 EMA 页面中的研究摘要，不跨试验比较，也不转换成其他药物的疗效预期。',['ev-drug-eu-ema-spravato'])],metricIds:['drug-ema-n','drug-ema-effect','drug-ema-relapse','drug-ema-placebo']},
   {id:'mechanism',title:'机制与研发路线',blocks:[b('EMA 将 esketamine 描述为作用于 NMDA 受体的抗抑郁活性成分。机制标签应与获批适应证、临床结果和监管状态分别存储。',['ev-drug-eu-ema-spravato']),b('研发管线应逐项关联官方登记号、招募状态、临床终点和更新时间；登记状态本身不构成疗效证据。',['ev-drug-us-trials'],'interpretation')]},
   {id:'pipeline',title:'官方临床登记快照',blocks:[b('示范数据保存了 ClinicalTrials.gov 查询返回的三条研究记录及状态；列表不是完整管线，状态可能在后续更新。',['ev-drug-us-trials'])]},
-  {id:'gaps',title:'证据缺口与下一步',blocks:[b('尚未逐条导入中国具体药物获批记录、欧盟 CTIS 管线、企业财报与经营数据，相关字段留空。',['ev-drug-cn-nmpa','ev-drug-us-trials'],'gap')],media:'nano-placeholder'}
- ],gaps:['药品管理法的通用制度不能替代具体药品批准文件。','ClinicalTrials.gov 三条样本不是完整抑郁症药物管线。','未将临床结果或政策变化转换为买卖评级。']};
+  {id:'market',title:'市场与竞争观察',blocks:[b('市场分析应结合目标适应症、获批产品、临床价值、支付条件和竞争管线展开。当前示范资料用于建立研究框架，具体规模和份额需补充可靠行业与公司资料。',['ev-drug-eu-ema-spravato','ev-drug-us-trials'],'interpretation')]},
+  {id:'investment',title:'投资学习要点',blocks:[b('投资研究可跟踪临床数据、监管进展、商业化采用、竞争格局和后续管线催化剂，并用相应原始资料验证关键判断。',['ev-drug-eu-ema-spravato','ev-drug-us-trials'],'interpretation')]},
+  {id:'gaps',title:'证据缺口与下一步',blocks:[b('尚未逐条导入中国具体药物获批记录、欧盟 CTIS 管线、企业财报与经营数据，相关字段留空。',['ev-drug-cn-nmpa','ev-drug-us-trials'],'gap')]}
+ ],gaps:['药品管理法的通用制度不能替代具体药品批准文件。','ClinicalTrials.gov 三条样本不是完整抑郁症药物管线。','投资判断仍需结合企业估值、商业化与竞争资料。']};
 }
 export async function seedAgent(agentId:AgentId,force=false){
  for(const seed of AGENT_CONFIG[agentId].sources){if(force||!getSource(seed.id)||getSource(seed.id)?.status!=='verified')await ingestSeed(agentId,seed);}
